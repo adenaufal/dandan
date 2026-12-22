@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.wrangler/
+node_modules/
+# hasil render dan bahan mentah di art/
+art/out/
+art/th/
+art/garm/
+art/face/
+art/view/
+art/research/
+art/bl/*.blend*
+art/skin/*.npz
+art/skin/*.png

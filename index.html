@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>dandan! Pemutar Lemari 2.06</title>
+<meta name="claude:search" content="Game dandan Y2K dan Frutiger Aero: dandani boneka Rara, penuhi pesan teman, lalu cetak foto stiker.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="boot">
+<h1 class="sr">dandan! Pemutar Lemari</h1>
+<div id="desk" inert>
+  <div id="wall" aria-hidden="true"></div>
+
+  <nav id="icons" aria-label="Ikon desktop">
+    <button data-do="inbox"><img src="img/ic/mail-send.png" alt=""><span>Kotak Masuk</span></button>
+    <button data-do="saves"><img src="img/ic/favorites.png" alt=""><span>Lemari Simpanan</span></button>
+    <button data-do="booth"><img src="img/ic/camera-photo.png" alt=""><span>Foto Stiker</span></button>
+    <button data-do="walls"><img src="img/ic/video-display.png" alt=""><span>Wallpaper</span></button>
+    <button data-do="combos"><img src="img/ic/tools-wizard.png" alt=""><span>Kombo Rahasia</span></button>
+  </nav>
+
+  <section id="chat" class="win" aria-label="Pesan masuk">
+    <header><b id="chatTitle">Obrolan</b><button class="x" id="chatMin" aria-label="Kecilkan jendela obrolan"></button></header>
+    <div class="body">
+      <div id="chatLog" class="log" tabindex="0"></div>
+      <div id="need"></div>
+      <div class="row"><button class="btn" data-do="inbox">Ganti pesan</button><button class="btn" id="freeBtn">Main bebas</button></div>
+    </div>
+  </section>
+
+  <div id="girl">
+    <canvas id="doll" role="img" aria-label="Rara, boneka yang sedang didandani"></canvas>
+    <img id="plinth" src="img/ui/plinth.webp" alt="">
+    <span id="tag" aria-hidden="true">RARA</span>
+    <p id="toast" role="status" aria-live="polite"></p>
+  </div>
+
+  <section id="shell" aria-label="Lemari">
+    <div id="lcd">
+      <div class="l1"><span id="lcdCat">ATASAN</span><span id="lcdNum">01/10</span></div>
+      <div class="l2"><span id="lcdName">HALO!</span></div>
+      <div class="l3"><span id="lcdCol"></span><span id="lcdClock"></span></div>
+      <canvas id="eq" width="288" height="152" aria-hidden="true"></canvas>
+      <i class="glass"></i>
+    </div>
+    <button id="orb" class="key orb"><span>Jadi!</span></button>
+    <div id="cats" role="tablist" aria-label="Kategori"></div>
+    <div id="win" role="tabpanel" aria-label="Isi kategori"><div id="grid"></div></div>
+    <div id="sw"><div id="dots" role="group" aria-label="Warna"></div><span id="dotName"></span><label id="fit"><input type="checkbox" id="fitBox"><span>Cocok pesan</span></label></div>
+    <div id="tr"></div>
+    <span id="mark" aria-hidden="true">dandan!</span>
+  </section>
+
+  <footer id="bar">
+    <button id="start" aria-haspopup="menu" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 9.5V8.2c1.3-.4 2.1-1.3 2.1-2.5A2.2 2.2 0 0 0 9.8 5" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><path d="M12 9.8 3.4 16c-1 .8-.5 2 .7 2h15.800c1.200 0 1.700-1.200.700-2Z" fill="none" stroke="#fff" stroke-width="1.900" stroke-linejoin="round"/></svg></button>
+    <button class="task on" id="taskShell"><img src="img/ic/configure.png" alt=""><span>dandan!</span></button>
+    <button class="task on" id="taskChat"><img src="img/ic/telepathy-kde.png" alt=""><span id="taskChatT">Obrolan</span></button>
+    <span class="grow"></span>
+    <button id="snd" aria-label="Suara" aria-expanded="false"><img src="img/ic/audio-headphones.png" alt=""></button>
+    <span id="batt" aria-hidden="true"><i></i></span>
+    <time id="clock"></time>
+  </footer>
+  <div id="menu" role="menu" hidden></div>
+  <div id="volume" hidden><label for="vol">Volume</label><input id="vol" type="range" min="0" max="100" value="70"><button class="btn" id="mute">Matikan suara</button></div>
+</div>
+
+<div id="flash" aria-hidden="true"></div>
+
+<div id="splash">
+  <div class="card">
+    <img id="splashDoll" alt="" src="img/ui/splash.webp">
+    <div class="txt">
+      <p class="logo">dandan!</p>
+      <p class="sub">Pemutar lemari untuk komputer rumah, versi 2.06</p>
+      <div class="prog" role="progressbar" aria-label="Memuat lemari" aria-valuemin="0" aria-valuemax="100"><i id="pbar"></i></div>
+      <p id="ptext">Menggantung baju</p>
+      <button class="btn big" id="go" disabled>Buka lemari</button>
+    </div>
+  </div>
+</div>
+
+<dialog id="dlg" class="win" aria-labelledby="dlgT"><header><b id="dlgT"></b><button class="x" id="dlgX" aria-label="Tutup"></button></header><div class="body" id="dlgB"></div></dialog>
+
+<dialog id="booth" class="win wide" aria-label="Foto Stiker"><header><b>Foto Stiker</b><button class="x" id="boothX" aria-label="Tutup"></button></header>
+  <div class="body booth">
+    <div class="stage"><canvas id="print" width="720" height="960" tabindex="0" role="application" aria-label="Hasil foto. Enter untuk memilih stiker, panah untuk menggeser, Delete untuk menghapus."></canvas>
+      <div class="tools off" id="stTools"><button class="btn" data-st="small">Kecil</button><button class="btn" data-st="big">Besar</button><button class="btn" data-st="rotl">Putar</button><button class="btn" data-st="flip">Balik</button><button class="btn" data-st="del">Hapus</button></div></div>
+    <div class="ctl"><div class="tabs" id="boothTabs" role="tablist"></div><div id="boothPane" role="tabpanel"></div>
+      <div class="row end"><button class="btn" id="boothClear">Hapus semua stiker</button><button class="btn go" id="boothSave">Cetak foto</button></div></div>
+  </div></dialog>
+
+<script src="js/data.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/score.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/doll.js"></script>
+<script src="js/booth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
